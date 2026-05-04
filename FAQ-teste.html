@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DÚVIDAS FREQUENTES - UNINTA</title>
+    <style>
+        :root {
+            --primary: #b51f1f;
+            --primary-hover: #b51f1f;
+            --bg-body: #fff;
+            --bg-card: #fff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+
+        .faq-container-principal {
+            width: 100%;
+            padding: 1.5rem 1.5rem;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            display: none;
+        }
+
+        .faq-filtros-wrapper {
+            margin-bottom: 2.5rem;
+            background: var(--bg-body);
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .faq-filtros-wrapper {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .faq-busca-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        #inputBusca {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--primary);
+            outline: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        #inputBusca:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(181, 31, 31, 0.1);
+        }
+
+        #inputBusca::placeholder {
+            color: var(--text-muted);
+        }
+
+        .faq-filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .faq-botao-de-filtros {
+            flex: 0 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid #b51f1f;
+            padding: 0.8rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-botao-de-filtros.btn-ativo {
+            background-color: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .faq-linhas-e-colunas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .faq-card-da-pergunta {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #b51f1f;
+            position: relative;
+            animation: cardAppear 0.5s ease backwards;
+            height: fit-content;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .faq-card-da-pergunta:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .faq-icone-de-interrogacao {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background-color: #fceaea;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .faq-header-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .faq-card-da-pergunta h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+            line-height: 1.4;
+            color: var(--text-main);
+            width: 100%;
+            text-align: center;
+        }
+
+        .faq-resposta-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+            opacity: 0;
+            text-align: justify;
+        }
+
+        .faq-card-da-pergunta.ativo .faq-resposta-container {
+            max-height: 3000px;
+            opacity: 1;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .faq-resposta-container p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            white-space: pre-line;
+        }
+
+        .oculto-pelo-filtro {
+            display: none !important;
+        }
+
+        .faq-botao-card {
+            display: inline-block;
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .faq-botao-card:hover {
+            background: var(--primary-hover);
+            transform: translateX(5px);
+            text-decoration: none;
+        }
+
+        .faq-tutoriais {
+            display: flex;
+            justify-content: center;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 450px));
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            width: 100%;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .faq-tutoriais {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
+
+            .faq-container-principal{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .faq-card-da-pergunta{
+                padding: 0.8rem;    
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="faq-container-principal">
+        <div class="faq-header">
+            <h1 style="color: var(--primary); font-size: 2.5rem; margin: 0;">Dúvidas Frequentes</h1>
+        </div>
+        </div>
+        <div class="faq-filtros-wrapper">
+
+            <div class="faq-busca-container">
+                <input type="text" id="inputBusca" placeholder="Qual sua dúvida..." />
+            </div>
+
+            <div class="faq-filtros" id="containerFiltros">
+                <button class="faq-botao-de-filtros btn-ativo" data-filter="Tutoriais">Tutoriais</button>
+                <button class="faq-botao-de-filtros" data-filter="academico">Acadêmico</button>
+                <button class="faq-botao-de-filtros" data-filter="avaliacoes">Avaliações</button>
+                <button class="faq-botao-de-filtros" data-filter="enade">Enade</button>
+                <button class="faq-botao-de-filtros" data-filter="tutoria">Mediação Pedagógica</button>
+                <button class="faq-botao-de-filtros" data-filter="estagio">Estágio e Extensão</button>
+                <button class="faq-botao-de-filtros" data-filter="documentos">Emissão de Documentos</button>
+                <button class="faq-botao-de-filtros" data-filter="curiosidades">Curiosidades</button>
+            </div>
+        </div>
+
+        <div id="contentArea">
+            <div class="faq-tutoriais" data-filter="Tutoriais">
+
+                <article class="faq-card-da-pergunta">
+                    <div class="faq-header-card">
+                        <h3>Acesso e navegação ao ecossistema</h3>
+                    </div>
+
+                    <div class="video-container">
+                        <iframe src="https://player.vimeo.com/video/1184187296" width="100%" height="180"
+                            frameborder="0" allowfullscreen>
+                        </iframe>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta">
+                    <div class="faq-header-card">
+                        <h3>Acesso a uma disciplina</h3>
+                    </div>
+
+                    <div class="video-container">
+                        <iframe src="https://player.vimeo.com/video/1184186075" width="100%" height="180"
+                            frameborder="0" allowfullscreen>
+                        </iframe>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="faq-linhas-e-colunas" id="gridPerguntas">
+
+                <article class="faq-card-da-pergunta" data-filter="curiosidades">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Você sabe o que é Educação a Distância?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Educação a distância (EAD) é uma modalidade de ensino em que o estudante acessa aulas, materiais e atividades por meio de uma plataforma virtual, com acompanhamento de professores e mediadores pedagógicos, sem necessidade de presença diária na instituição.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="curiosidades">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Por que estudar a distância?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Estudar a distância oferece mais flexibilidade, permitindo que o aluno organize seus horários, acesse os conteúdos de diferentes lugares e concilie os estudos com outras atividades do dia a dia.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="curiosidades">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Quais os desafios de estudar a distância?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Estudar a distância exige organização, disciplina e autonomia para acompanhar os conteúdos, cumprir prazos e manter uma rotina de estudos.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="curiosidades">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Quais as vantagens de estudar a distância?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>As principais vantagens de estudar a distância são a flexibilidade de horários, a possibilidade de acessar os conteúdos de diferentes lugares e a facilidade de conciliar os estudos com outras atividades da rotina.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que é Seminário Interdisciplinar?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>É uma disciplina prática que integra diferentes áreas do conhecimento para analisar e propor soluções para questões sociais.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que são Atividades Complementares?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>São atividades acadêmico-científico-culturais que enriquecem a formação do estudante por meio de experiências de ensino, pesquisa e extensão.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Onde cadastrar Atividades Complementares?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Os certificados das Atividades Complementares são cadastrados na plataforma das Atividades Complementaras, que está no site do UNINTA EAD - área do aluno.</p><a href="http://acomplementares.uninta.edu.br/?codcoligada=1" target="_blank" class="faq-botao-card">Acessar Plataforma</a>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Onde organizar meus horários de estudos?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Encontrar tempo para os estudos pode ser um verdadeiro desafio, especialmente com todas as demandas e compromissos que você enfrenta. Mas lembre-se, você não está sozinho nessa jornada! O ideal é criar uma rotina com horários definidos, pois isso ajuda a desenvolver o hábito de estudar e manter o foco. Para mais informações, entre em contato com seu mediador pedagógico.
+                        </p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que é a disciplina Unidade Curricular de Extensão?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>É um componente curricular que integra as atividades de extensão universitária diretamente à matriz curricular dos cursos de graduação. É uma disciplina que, além de transmitir conhecimentos teóricos, promove a aplicação prática desses conhecimentos em um contexto social, contribuindo para a formação integral do estudante e para o desenvolvimento da sociedade, com foco na aplicação da prática de ensino, pesquisa e desenvolvimento de competências.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que é a disciplina Oficina de Prática Pedagógica?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A Oficina de Prática Pedagógica é o componente curricular que articula teoria e prática na formação dos cursos de licenciatura. Ela contribui para a formação do professor pesquisador, reflexivo e atuante, por meio de ações educativas desenvolvidas ao longo do curso.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>A Oficina de Prática Pedagógica – OPP faz parte da carga horária obrigatória do curso?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Sim. A prática como componente curricular deve estar presente em todo o curso de licenciatura, com carga horária total de 400 horas, conforme a Resolução do CNE/CP de 2 de dezembro de 2019.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Qual o objetivo da Oficina de Prática Pedagógica – OPP?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O objetivo da OPP é aproximar o estudante da realidade educacional, promovendo a análise de materiais didáticos, abordagens de ensino e situações pedagógicas, além de favorecer a construção da identidade docente.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que é carta de apresentação da Oficina de Prática Pedagógica – OPP?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A carta de apresentação é o documento que o aluno leva ao espaço onde realizará a prática. Ela deve ser assinada pelo estudante, pelo coordenador do polo e pelo responsável da instituição onde a ação será desenvolvida.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Qual o método de avaliação?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A avaliação da aprendizagem envolve a realização de três atividades:</p>
+
+                        <p>• A AP1 resulta de uma prova com 10 questões de múltipla escolha, valendo 20% da nota final.
+                        </p>
+
+                        <p>• A AP2 resulta de uma prova com 10 questões de múltipla escolha, valendo 20% da nota final.
+                        </p>
+
+                        <p>• A AP3 valendo 60% da nota final é dividida em 3 etapas:<br>-Questionário de 20 questões objetivas, valendo 40%.<br>-Autoavaliação da participação no fórum entre estudantes, valendo 10%.<br>-Atividade discursiva, valendo 10%.</p>
+                        
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Qual o prazo das avaliações?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>As atividades avaliativas devem ser realizadas no Ambiente Virtual de Aprendizagem, dentro do prazo indicado no calendário acadêmico. Após esse período, o envio não será mais permitido, o que implicará a perda da nota.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Quanto tempo de prova?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Cada prova objetiva deverá ser realizada no prazo máximo de duas horas após o seu início. Encerrado esse prazo, não será mais possível enviar a avaliação, o que ocasionará a perda da respectiva nota.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Quantas tentativas são disponibilizadas para realizar as provas?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O estudante tem duas oportunidades (tentativas) para realizar cada uma das provas, exceto a NAF.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Qual a média para aprovação?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A média mínima para aprovação em cada disciplina é 7,0.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como saber se estou de AVALIAÇÃO FINAL – NAF (recuperação)?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O regime de avaliação estabelece que, se o estudante atingir nota maior que 4 e menor que 7 na média da disciplina, poderá realizar uma nova avaliação de NAF. A NAF abordará todo o conteúdo programático da disciplina com 20 questões objetivas, e será realizada de forma presencial no Polo local. A nota final deverá ser igual ou maior que 5 para que o estudante seja aprovado; caso contrário, será reprovado.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Quanto preciso para ser aprovado na NAF (recuperação)?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A nota da NAF tem o peso de 50% na nota final do aluno. O cálculo funciona da seguinte forma: se sua nota final for igual a 4, o estudante precisará obter 6 na NAF; se a nota final for 5, precisará obter 5 na avaliação. Em resumo, o aluno deverá alcançar, na soma entre a nota final e a nota da NAF, o total necessário para atingir média 5 após a divisão por 2. Para ser aprovado, aplica-se o seguinte cálculo: (Nota Final + Nota da NAF) ÷ 2. O resultado deve ser igual ou maior que 5.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como conferir se estou de NAF em alguma disciplina e verificar as minhas notas?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o site do UNINTA e, na Área do Aluno, entre no Sistema Acadêmico utilizando o mesmo login e senha que você acessa o Ambiente virtual. Em seguida, consulte suas notas em cada disciplina e verifique sua situação acadêmica: Cursando, quando ainda houver atividade pendente; Aprovado, quando todas as atividades tiverem sido realizadas, a nota for igual ou superior a 7 e a disciplina tiver sido removida; Reprovado, quando todas as atividades tiverem sido realizadas, a nota for inferior a 4 e a disciplina tiver sido removida; e Avaliação Final, quando todas atividades tiverem sido realizadas e obteve a nota inferior a 6,9 e igual ou maior que 4 nessa situação você deverá realizar a NAF dessa disciplina no período indicado.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Qual a data de realização da NAF?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Será realizada sempre no final de cada semestre letivo de acordo com o calendário acadêmico.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Onde será realizada a NAF?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Obrigatoriamente no seu Polo local.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como solicitar revisão de questão?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o sistema acadêmico no botão a seguir: <br><a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/requerimentos" target="_blank" class="faq-botao-card">Acessar</a>
+                            
+                            Em seguida, selecione a opção “EAD - SOLICITAÇÃO DE REVISÃO DE AVALIAÇÃO”, preencha o requerimento e clique em “SOLICITAR”. O retorno será enviado em até 10 dias úteis.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="avaliacoes">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como acesso a senha para realizar a avaliação no Polo?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A senha será disponibilizada pelo facilitador local do seu Polo no dia da realização da prova.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="enade">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que é o ENADE?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O ENADE é uma avaliação aplicada pelo MEC para analisar o desempenho dos estudantes de graduação e acompanhar a qualidade dos cursos superiores.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="enade">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O aluno é obrigado a realizar a avaliação do ENADE?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O ENADE é componente curricular obrigatório dos cursos de graduação, conforme determina o § 5º do art. 5º da Lei nº 10.861/2004 e o § 1º do art. 39 da Portaria Normativa MEC nº 840/2018. A regularidade do estudante perante o exame é condição necessária para a conclusão do curso de graduação. Por isso, os estudantes que estiverem dentro do ciclo avaliativo do ENADE deverão participar obrigatoriamente do exame.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="tutoria">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como tenho acesso ao meu mediador pedagógico?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A equipe de mediação pedagógica está disponível no ambiente virtual de aprendizagem, ícone Central de Comunicação Pedagógica.</p> <a href="http://prodipeuninta.online/central_de_comunicacao/" target="_blank" class="faq-botao-card">Acessar Central</a>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="tutoria">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Notas não lançadas no sistema acadêmico, como proceder?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Entre em contato com a equipe de mediador pedagógico pelo ambiente virtual de aprendizagem, ícone Central de Comunicação Pedagógica.</p><a href="http://prodipeuninta.online/central_de_comunicacao/" target="_blank" class="faq-botao-card">Acessar Central</a>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="tutoria">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como utilizar as ferramentas da sala virtual?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Caso tenha dúvidas sobre: como enviar uma atividade, participar dos fóruns, enviar mensagens, responder as avaliações ou acessar os materiais, assista aos vídeos tutoriais que estão na página de realização do login no ambiente virtual.</p><a href="https://vimeo.com/album/4077408/sort:preset/format:detail" target="_blank" class="faq-botao-card">Assistir Tutoriais</a>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="estagio">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como falo com o Professor de Estágio?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O professor da disciplina de Estágio está disponível na sala virtual da disciplina, ícone Fórum de Esclarecimento de Dúvidas.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="estagio">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como emitir a carta de apresentação da disciplina Unidade Curricular de Extensão?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o sistema acadêmico no botão a seguir: <br><a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/relatorios" target="_blank" class="faq-botao-card">Acessar</a><br>
+                            Logo em seguida, selecione a opção “EAD - CARTA DE APRESENTAÇÃO DE UNIDADECURRICULAR” e, por fim, clique em “EMITIR RELATÓRIO”.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="estagio">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como emitir o termo de compromisso do estágio?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o sistema acadêmico no botão a seguir: <a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/relatorios" target="_blank" class="faq-botao-card">Acessar</a><br>
+                            Em seguida, selecione a opção “EAD - TERMO DE COMPROMISSO DE ESTÁGIO”, preencha o requerimento e clique em “SOLICITAR”. O termo de compromisso será enviado para o seu e-mail.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="documentos">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como emitir histórico acadêmico?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o sistema acadêmico no botão a seguir: <a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/relatorios" target="_blank" class="faq-botao-card">Acessar</a><br>
+                        Em seguida, selecione a opção “HISTÓRICO ACADÊMICO GRADUAÇÃO” e, por fim, clique em “EMITIR RELATÓRIO”.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="documentos">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como emitir declaração de matrícula?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o sistema acadêmico no botão a seguir: <a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/relatorios" target="_blank" class="faq-botao-card">Acessar</a><br>
+                            
+                        Em seguida, selecione a opção “DECLARAÇÃO DE MATRÍCULA” e, por fim, clique em “EMITIR RELATÓRIO”.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>O que é regime especial?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>O regime especial é destinado ao(à) aluno(a) regularmente matriculado(a) que esteja em licença-maternidade ou afastado(a) por atestado médico. Para solicitar clique no botão a seguir para acessar o sistema acadêmico: <br><a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/requerimentos" target="_blank" class="faq-botao-card">Acessar</a>
+
+                            Em seguida, selecione a opção “REGIME ESPECIAL”, anexe o atestado, escolha a alternativa que corresponde à sua situação, descreva o motivo da solicitação e, por fim, clique em “ENVIAR”.</p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como realizar a rematrícula?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>A inscrição e a matrícula podem ser realizadas diretamente pelo site do UNINTA EAD. Confira o
+                            passo a passo:</p>
+                        <p>1. Realize sua inscrição no vestibular: <br><a href="https://uninta.online/ead/inscricao/"
+                                target="_blank" class="faq-botao-card">Acessar</a><br>
+                            2. Faça o vestibular online: <br><a href="https://psonline.uninta.edu.br/login2.html"
+                                target="_blank" class="faq-botao-card">Acessar</a><br>
+                            3. Envie a documentação: RG, CPF, Comprovante de residência, Foto atual, Diploma e Histórico Escolar do ensino médio. Importante: Envie fotos legíveis ou documentos digitalizados para facilitar a análise: <br><a
+                                href="https://novacentraldocandidato.aiamis.com.br/candidatos/login" target="_blank"
+                                class="faq-botao-card">Acessar</a><br>
+                            4.Aguarde a análise da documentação.Após a conferência dos documentos, os acessos ao sistema acadêmico serão enviados.
+                        </p>
+                    </div>
+                </article>
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como solicitar colação de grau?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Acesse o sistema acadêmico no botão a seguir: <br> <a href="https://academico.aiamis.com.br/FrameHTML/web/app/edu/PortalEducacional/#/requerimentos" target="_blank" class="faq-botao-card">Acessar</a><br> 
+                            Em seguida, selecione a opção “EAD - SOLICITAÇÃO DE COLAÇÃO DE GRAU”, preencha o requerimento, anexe os documentos solicitados e clique em“SOLICITAR”. Para mais informações, entre em contato com seu mediador pedagógico.</p>
+                    </div>
+                </article>
+
+                <article class="faq-card-da-pergunta" data-filter="academico">
+                    <div class="faq-header-card">
+                        <div class="faq-icone-de-interrogacao">?</div>
+                        <h3>Como acessar a Minha Biblioteca (Biblioteca Virtual)?</h3>
+                    </div>
+                    <div class="faq-resposta-container">
+                        <p>Para ingressar na plataforma da Minha Biblioteca: <br><a href="http://cms.uninta.edu.br/students/library_login" target="_blank" class="faq-botao-card">Acessar</a></p>
+
+                        <p> 1. Primeiro acesso via sistema acadêmico 
+                            <a href="http://academico.uninta.edu.br" target="_blank" class="faq-botao-card">Acessar</a>
+
+                            2. Acesse o aplicativo UNINTA <br><a href="http://uninta.edu.br/site/unintaapp/" target="_blank" class="faq-botao-card">Acessar</a>
+
+                            3. Com os passos realizados, clique no ícone da Minha Biblioteca dentro do aplicativo.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function scrollFiltros(v) {
+            document.getElementById('containerFiltros').scrollBy({ left: v, behavior: 'smooth' });
+        }
+
+        const inputBusca = document.getElementById('inputBusca');
+        const cards = document.querySelectorAll('.faq-card-da-pergunta');
+        const labels = document.getElementById('countLabel');
+        const filterButtons = document.querySelectorAll('.faq-botao-de-filtros');
+        const tutoriais = document.querySelector('.faq-tutoriais');
+        const gridPerguntas = document.getElementById('gridPerguntas');
+
+        function aplicarFiltro(filter) {
+            if (inputBusca) inputBusca.value = "";
+
+            filterButtons.forEach(btn => btn.classList.remove('btn-ativo'));
+            const btnAtivo = document.querySelector(`[data-filter="${filter}"]`);
+            if (btnAtivo) btnAtivo.classList.add('btn-ativo');
+
+            if (filter === 'Tutoriais') {
+
+                if (tutoriais) tutoriais.classList.remove('oculto-pelo-filtro');
+
+                if (gridPerguntas) gridPerguntas.classList.add('oculto-pelo-filtro');
+
+            } else {
+
+                if (tutoriais) tutoriais.classList.add('oculto-pelo-filtro');
+
+                if (gridPerguntas) gridPerguntas.classList.remove('oculto-pelo-filtro');
+
+                let delay = 0;
+                let visiveis = 0;
+
+                cards.forEach(card => {
+                    if (!card.dataset.filter) return;
+
+                    if (card.dataset.filter === filter) {
+                        card.classList.remove('oculto-pelo-filtro');
+                        card.style.animationDelay = `${delay}s`;
+                        delay += 0.05;
+                        visiveis++;
+                    } else {
+                        card.classList.add('oculto-pelo-filtro');
+                    }
+                });
+
+                if (labels) labels.innerText = `${visiveis} perguntas encontradas`;
+            }
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                aplicarFiltro(button.dataset.filter);
+            });
+        });
+
+        if (inputBusca) {
+            inputBusca.addEventListener('input', () => {
+                filterButtons.forEach(btn => btn.classList.remove('btn-ativo'));
+                const termo = inputBusca.value.toLowerCase();
+                let visiveis = 0;
+
+                if (termo !== "") {
+
+                    if (tutoriais) tutoriais.classList.add('oculto-pelo-filtro');
+                    if (gridPerguntas) gridPerguntas.classList.remove('oculto-pelo-filtro');
+
+                    cards.forEach(card => {
+                        const texto = card.innerText.toLowerCase();
+                        if (texto.includes(termo)) {
+                            card.classList.remove('oculto-pelo-filtro');
+                            visiveis++;
+                        } else {
+                            card.classList.add('oculto-pelo-filtro');
+                        }
+                    });
+
+                    if (labels) labels.innerText = `${visiveis} resultados encontrados`;
+
+                } else {
+                    const filtroAtual = document.querySelector('.btn-ativo').dataset.filter;
+                    aplicarFiltro(filtroAtual);
+                }
+            });
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') return;
+                const isAtivo = card.classList.contains('ativo');
+                cards.forEach(c => c.classList.remove('ativo'));
+                if (!isAtivo) card.classList.add('ativo');
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            aplicarFiltro('Tutoriais');
+        });
+    </script>
+</body>
+
+</html>
